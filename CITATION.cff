@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite the paper below and the dataset."
+message: "If you use this code, please cite it and the dataset listed under references."
 title: "Baseline code for damage classification in bracket sets and other timber members of Korean heritage buildings"
 type: software
 version: "1.0.0"
-date-released: "2026-12-31"   # [TODO] date of the GitHub release
+# [TODO 1] at the GitHub release, add:  date-released: "YYYY-MM-DD"
+# [TODO 2] after Zenodo archives the release, add:  doi: "10.5281/zenodo.<number>"
 license: MIT
 repository-code: "https://github.com/haul1234/heritage-timber-damage-classification"
 keywords:
@@ -48,24 +49,22 @@ references:
         given-names: Jungmin
     publisher:
       name: figshare
-    doi: "10.6084/m9.figshare.0000000"   # [TODO]
+    doi: "10.6084/m9.figshare.35509384"
     license: CC-BY-4.0
-preferred-citation:
-  type: article
-  title: "Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings"
-  authors:
-    - family-names: Kwon
-      given-names: Minjae
-    - family-names: Noh
-      given-names: Yeounjun
-    - family-names: Ko
-      given-names: Younggil
-    - family-names: Kim
-      given-names: Honghyun
-    - family-names: Choi
-      given-names: Yumin
-    - family-names: Han
-      given-names: Jungmin
-  journal: "Scientific Data"
-  year: 2027                             # [TODO]
-  doi: "10.1038/s41597-000-00000-0"      # [TODO]
+  # [TODO 4] after publication: type: article, remove status, add journal, year and doi
+  - type: unpublished
+    status: in-preparation
+    title: "Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings"
+    authors:
+      - family-names: Kwon
+        given-names: Minjae
+      - family-names: Noh
+        given-names: Yeounjun
+      - family-names: Ko
+        given-names: Younggil
+      - family-names: Kim
+        given-names: Honghyun
+      - family-names: Choi
+        given-names: Yumin
+      - family-names: Han
+        given-names: Jungmin

@@ -1,14 +1,15 @@
 # HBIM Timber Damage Classification
 
-<!-- [TODO] Replace XXXXXXX after the first GitHub release is archived in Zenodo -->
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+<!-- [TODO 1] Zenodo DOI badge: add after the first GitHub release is archived in Zenodo -->
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Training and evaluation code for the baseline models in
+Training and evaluation code for the baseline models in the following manuscript, which is in preparation
+and has not been peer reviewed:
 
 > **Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings**
 > Minjae Kwon, Yeounjun Noh, Younggil Ko, Honghyun Kim, Yumin Choi & Jungmin Han
-> *Scientific Data* (2027). [TODO: https://doi.org/XXXX]
+> Manuscript in preparation
+<!-- [TODO 2] After publication: journal, year and article DOI -->
 
 The dataset contains 400 photographs of damaged timber members, mostly bracket sets
 (*gongpo*): 350 taken at four Korean heritage buildings and 50 archival images. Each image is
@@ -16,8 +17,8 @@ labelled with one of eight damage types, with 50 images per type. This repositor
 stratified 10-fold baseline results for six image-classification models
 reported in the paper.
 
-- **Dataset (figshare, CC BY 4.0):** [TODO: https://doi.org/10.6084/m9.figshare.XXXXXXX]
-- **Code (this repository, MIT):** archived in Zenodo, [TODO: DOI]
+- **Dataset (figshare, CC BY 4.0):** https://doi.org/10.6084/m9.figshare.35509384 (reserved DOI; the link works once the dataset is released) <!-- [TODO 3] after the figshare release: remove the note in brackets -->
+- **Code (this repository, MIT):** the Zenodo DOI will be added after the first release <!-- [TODO 4] Zenodo DOI -->
 
 ![Example images of the eight damage types](docs/sample_grid.png)
 
@@ -47,6 +48,7 @@ heritage-timber-damage-classification/
 ├── make_tables_figures.py      # tables, metadata.csv and benchmark_folds.csv
 ├── make_paper_figures.py       # Figures 2-5 of the paper and agreement statistics (kappa)
 ├── make_gradcam.py             # Grad-CAM figure (Figure 6 of the paper)
+├── docs/                       # example images shown in this README
 ├── data/                       # place the downloaded dataset here (not tracked)
 └── results/                    # results of the experiment reported in the paper
     ├── cv_results_6models.xlsx
@@ -94,7 +96,7 @@ Pre-trained weights are downloaded from the Hugging Face Hub by `timm` on first 
 ## Data
 
 1. Download `HBIM_Timber_Damage_Dataset.zip` from figshare
-   ([TODO: DOI]).
+   (link above, once the dataset is released).
 2. Unzip it into `data/`:
 
 ```
@@ -102,7 +104,9 @@ data/HBIM_Timber_Damage_Dataset/
 ├── images/<DAMAGE TYPE>/*.png|jpg   # CRACK, CRUSHING, ..., TILTING
 ├── metadata.csv
 ├── benchmark_folds.csv
-└── repeated_spots.csv
+├── repeated_spots.csv
+├── README.txt
+└── LICENSE.txt
 ```
 
 `benchmark_folds.csv` records the split used in the paper; the training code
@@ -282,23 +286,24 @@ GPU operations are not fully deterministic.
 
 ## Citation
 
-If you use this code or the dataset, please cite the paper and the dataset:
+The paper is not yet published. Until it is, please cite the dataset and this repository. The Zenodo
+DOI and the citation of the paper will be added here when they are available.
+
+<!-- [TODO 5] After the figshare release add year to @misc{kwon_hbim_data}; after publication change @unpublished to @article with journal, year and doi -->
 
 ```bibtex
-@article{kwon2027hbim,
-  title   = {Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings},
-  author  = {Kwon, Minjae and Noh, Yeounjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jungmin},
-  journal = {Scientific Data},
-  year    = {2027},
-  doi     = {[TODO]}
+@misc{kwon_hbim_data,
+  title        = {Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings},
+  author       = {Kwon, Minjae and Noh, Yeounjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jungmin},
+  howpublished = {figshare},
+  doi          = {10.6084/m9.figshare.35509384},
+  note         = {Dataset}
 }
 
-@dataset{kwon2027hbimdata,
-  title     = {Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings},
-  author    = {Kwon, Minjae and Noh, Yeounjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jungmin},
-  publisher = {figshare},
-  year      = {2027},
-  doi       = {10.6084/m9.figshare.XXXXXXX}
+@unpublished{kwon_hbim_paper,
+  title  = {Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings},
+  author = {Kwon, Minjae and Noh, Yeounjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jungmin},
+  note   = {Manuscript in preparation}
 }
 ```
 
