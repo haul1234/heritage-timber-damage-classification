@@ -323,13 +323,6 @@ This research was supported by the National Research Institute of Cultural Herit
 through the R&D programme "Development of preservation and management technologies for national heritage in
 response to climate change" (grant no. 2026-11-1065).
 
-## Use of AI tools
-
-`make_paper_figures.py` was written by Claude (Anthropic). In preparing this repository, Claude also edited the
-labels and layout of the figure in `make_gradcam.py`, comments in `make_tables_figures.py`, one console message in
-`run_experiment.py`, this README and `CITATION.cff`, and translated the notes in `results/cv_results_6models.xlsx`
-into English. It did not change `train_eval_cv.py`, which trains and evaluates the models.
-
 ## Contact
 
 Jungmin Han (corresponding author): jhan@yonsei.ac.kr
