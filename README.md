@@ -225,7 +225,7 @@ The maps are qualitative and are not used to compare models (see the paper).
 | Normalization | pre-training statistics of each checkpoint |
 | Augmentation (train only) | horizontal flip, rotation ±5°, translation ±5%, scale 0.95–1.05, brightness/contrast/saturation jitter |
 | Fine-tuning | all layers, mixed precision (FP16 autocast); validation and test in FP32 |
-| Optimiser | AdamW, weight decay 1 × 10⁻² (not applied to norm, bias and position-embedding parameters), gradient clipping at norm 1.0 |
+| Optimizer | AdamW, weight decay 1 × 10⁻² (not applied to norm, bias and position-embedding parameters), gradient clipping at norm 1.0 |
 | Schedule | 3-epoch warm-up, cosine decay |
 | Loss | cross-entropy with label smoothing ε = 0.1 |
 | Batch size / epochs | 32 / max 100, early stopping on validation loss (patience 15) |
