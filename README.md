@@ -1,4 +1,4 @@
-# HBIM Timber Damage Classification
+# HeritageFault
 
 <!-- [TODO 1] Zenodo DOI badge: add after the first GitHub release is archived in Zenodo -->
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -6,14 +6,14 @@
 Training and evaluation code for the baseline models in the following manuscript, which is in preparation
 and has not been peer reviewed:
 
-> **Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings**
+> **HeritageFault: A Dataset for Damage Classification of Bracket Sets and Timber Members in Korean Heritage Buildings**
 > Minjae Kwon, Yeonjun Noh, Younggil Ko, Honghyun Kim, Yumin Choi & Jungmin Han
 > Manuscript in preparation
 <!-- [TODO 2] After publication: journal, year and article DOI -->
 
-The dataset contains 400 photographs of damaged timber members, mostly bracket sets
+HeritageFault contains 400 photographs of damaged timber members, mostly bracket sets
 (*gongpo*): 350 taken at four Korean heritage buildings and 50 archival images. Each image is
-labelled with one of eight damage types, with 50 images per type. This repository reproduces the
+labeled with one of eight damage types, with 50 images per type. This repository reproduces the
 stratified 10-fold baseline results for six image-classification models
 reported in the paper.
 
@@ -30,7 +30,7 @@ reported in the paper.
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 |
 
-Labelling criteria and building information are described in the dataset
+Labeling criteria and building information are described in the dataset
 README on figshare and in the paper.
 
 ---
@@ -179,12 +179,14 @@ python make_paper_figures.py results data/HBIM_Timber_Damage_Dataset/images
 | Output in `results/paper_assets/` | In the paper |
 |---|---|
 | `Fig2_early_stopping_fold7.png` | Figure 2 (validation loss and accuracy, test fold 7) |
-| `Fig3_sample_grid.png` | Figure 3 (example images; needs the image folder) |
+| `Fig3_sample_grid.png` | Figure 3 (five example images per type; needs the image folder) |
+| `sample_grid.png` | smaller copy of Figure 3, shown at the top of this README |
 | `Fig4_class_f1.png` | Figure 4 (F1-score by model and damage type) |
 | `Fig5_pooled_confusion.png` | Figure 5 (confusion matrix pooled over the six models) |
 | `agreement_statistics.txt` | Cohen's and Fleiss' kappa, joint agreement, pooled errors, accuracy by source |
 
-Figure 1 is a drawn diagram.
+To draw Figure 3 alone, run `python make_paper_figures.py --fig3 <image folder>`; the file is
+written next to the script. Figure 1 is a drawn diagram.
 
 **6. Grad-CAM figure** (Figure 6)
 
@@ -219,8 +221,8 @@ The maps are qualitative and are not used to compare models (see the paper).
 
 | Setting | Value |
 |---|---|
-| Input | aspect-preserving letterbox to 384 × 384, padded with ImageNet mean colour |
-| Normalisation | pre-training statistics of each checkpoint |
+| Input | aspect-preserving letterbox to 384 × 384, padded with ImageNet mean color |
+| Normalization | pre-training statistics of each checkpoint |
 | Augmentation (train only) | horizontal flip, rotation ±5°, translation ±5%, scale 0.95–1.05, brightness/contrast/saturation jitter |
 | Fine-tuning | all layers, mixed precision (FP16 autocast); validation and test in FP32 |
 | Optimiser | AdamW, weight decay 1 × 10⁻² (not applied to norm, bias and position-embedding parameters), gradient clipping at norm 1.0 |
@@ -293,7 +295,7 @@ DOI and the citation of the paper will be added here when they are available.
 
 ```bibtex
 @misc{kwon_hbim_data,
-  title        = {Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings},
+  title        = {{HeritageFault: A Dataset for Damage Classification of Bracket Sets and Timber Members in Korean Heritage Buildings}},
   author       = {Kwon, Minjae and Noh, Yeonjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jungmin},
   howpublished = {figshare},
   doi          = {10.6084/m9.figshare.35509384},
@@ -301,7 +303,7 @@ DOI and the citation of the paper will be added here when they are available.
 }
 
 @unpublished{kwon_hbim_paper,
-  title  = {Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings},
+  title  = {{HeritageFault: A Dataset for Damage Classification of Bracket Sets and Timber Members in Korean Heritage Buildings}},
   author = {Kwon, Minjae and Noh, Yeonjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jungmin},
   note   = {Manuscript in preparation}
 }
@@ -317,11 +319,13 @@ DOI and the citation of the paper will be added here when they are available.
 
 ## Acknowledgements
 
-The images were collected and labelled by Yeonjun Noh and Younggil Ko, and the damage taxonomy was developed by
+The images were collected and labeled by Yeonjun Noh and Younggil Ko, and the damage taxonomy was developed by
 Honghyun Kim (Mirae Architects and Planners).
 This research was supported by the National Research Institute of Cultural Heritage (NRICH), Korea Heritage Service, Republic of Korea,
-through the R&D programme "Development of preservation and management technologies for national heritage in
-response to climate change" (grant no. 2026-11-1065).
+through the R&D program "Development of preservation and management technologies for national heritage in
+response to climate change" (project title: "Development and Demonstration of an Automated
+Restoration Process System Linked with Heritage Building Information Modeling for Climate Damage Recovery";
+grant no. RS-2026-25530885).
 
 ## Contact
 

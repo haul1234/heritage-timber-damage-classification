@@ -179,7 +179,7 @@ def compute(args):
         if T.DEVICE.type == "cuda":
             torch.cuda.empty_cache()
 
-    # images for display (letterboxed, before normalisation)
+    # images for display (letterboxed, before normalization)
     lb = T.Letterbox(S, T.IMAGENET_MEAN)
     imgs = np.stack([np.asarray(lb(cache.images[i])) for i in tidx])
     boxes = np.array([content_box(cache.images[i].size, S) for i in tidx])
@@ -208,7 +208,7 @@ def draw(args):
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7, "axes.linewidth": 0.5,
                          "pdf.fonttype": 42, "ps.fonttype": 42})
     W = args.width                                                     # figure width (in)
-    L, R, CB = 0.6, 0.48, 0.07                                        # space for row titles (left) and colour bar (right), in inches
+    L, R, CB = 0.6, 0.48, 0.07                                        # space for row titles (left) and color bar (right), in inches
     wsp = 0.07
     cell_w = (W - L - R - CB - wsp * n_c) / n_c
     cell_h = cell_w * 0.75
@@ -250,7 +250,7 @@ def draw(args):
     cb = fig.colorbar(sm, cax=cax, ticks=[0, 1])
     cb.ax.set_yticklabels(["low", "high"], fontsize=6.5)
     cb.outline.set_linewidth(0.4)
-    cb.set_label("Grad-CAM (normalised)", fontsize=6.5, labelpad=2)
+    cb.set_label("Grad-CAM (normalized)", fontsize=6.5, labelpad=2)
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(args.out, f"fig_gradcam_fold7.{ext}"), dpi=400 if ext == "png" else None,
                     bbox_inches="tight", pad_inches=0.02)

@@ -4,11 +4,13 @@ Draws Figures 2-5 of the paper and computes the agreement statistics quoted in T
 
 Usage:  python make_paper_figures.py <results folder> [<image folder>]
         e.g. python make_paper_figures.py results data/HBIM_Timber_Damage_Dataset/images
+        python make_paper_figures.py --fig3 <image folder>      (Figure 3 only, written next to this script)
 
 Reads <results>/oof_predictions.csv, training_history.csv and checkpoint_folds.csv and writes
 <results>/paper_assets/:
   Fig2_early_stopping_fold7.png   validation loss and accuracy per epoch, test fold 7
-  Fig3_sample_grid.png            example images (needs the image folder)
+  Fig3_sample_grid.png            five example images per type (needs the image folder)
+  sample_grid.png                 smaller copy of Figure 3 for the README
   Fig4_class_f1.png               F1-score by model and damage type
   Fig5_pooled_confusion.png       confusion matrix pooled over the six models
   agreement_statistics.txt        Cohen's kappa, Fleiss' kappa, joint agreement, pooled errors, accuracy by source
@@ -34,6 +36,69 @@ COLORS = ["#0072B2", "#56B4E9", "#009E73", "#E69F00", "#D55E00", "#CC79A7"]
 CURVE_FOLD = 7
 DPI = 400
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8})
+
+
+# Figure 3: result of select_examples() on results/oof_predictions.csv, stored so that --fig3 needs only the images.
+# No two of these images are listed as the same spot in repeated_spots.csv.
+FIG3_FILES = {
+    "CRACK": [
+        "DAS_EDD_VIS_SEG_01049_CRACK.png",
+        "DAS_EDD_VIS_SEG_01008_CRACK.png",
+        "DAS_EDD_VIS_SEG_01007_CRACK.png",
+        "DAS_EDD_VIS_SEG_01011_CRACK.png",
+        "DAS_EDD_VIS_SEG_01013_CRACK.png",
+    ],
+    "CRUSHING": [
+        "NGS_GGD_VIS_SEG_01002_CRUSHING.png",
+        "JHG_DSJ_VIS_SEG_01002_CRUSHING.png",
+        "NGS_GGD_VIS_SEG_01010_CRUSHING.png",
+        "JHG_DSJ_VIS_SEG_01004_CRUSHING.png",
+        "JHG_DSJ_VIS_SEG_01010_CRUSHING.png",
+    ],
+    "DAMAGE": [
+        "JHG_DSJ_VIS_SEG_01024_DAMAGE.png",
+        "DAS_EDD_VIS_SEG_01005_DAMAGE.png",
+        "JHG_DSJ_VIS_SEG_01003_DAMAGE.png",
+        "PPG_JJC_VIS_SEG_01001_DAMAGE.png",
+        "PPG_JJC_VIS_SEG_01006_DAMAGE.png",
+    ],
+    "DEFORMATION": [
+        "PPG_JJC_VIS_SEG_01006_DEFORMATION.png",
+        "DAS_EDD_VIS_SEG_01010_DEFORMATION.png",
+        "PPG_JJC_VIS_SEG_01020_DEFORMATION.png",
+        "DAS_EDD_VIS_SEG_01013_DEFORMATION.png",
+        "PPG_JJC_VIS_SEG_01018_DEFORMATION.png",
+    ],
+    "DISCOLORATION": [
+        "ANY_BIH_VIS_SEG_01029_DISCOLORATION.jpg",
+        "ANY_BIH_VIS_SEG_01005_DISCOLORATION.jpg",
+        "ANY_BIH_VIS_SEG_01004_DISCOLORATION.jpg",
+        "ANY_BIH_VIS_SEG_01048_DISCOLORATION.jpg",
+        "ANY_BIH_VIS_SEG_01003_DISCOLORATION.jpg",
+    ],
+    "INSECTBOREHOLES": [
+        "NGS_GGD_VIS_SEG_01009_INSECTBOREHOLES.png",
+        "DAS_EDD_VIS_SEG_01038_INSECTBOREHOLES.png",
+        "DAS_EDD_VIS_SEG_01026_INSECTBOREHOLES.png",
+        "DAS_EDD_VIS_SEG_01034_INSECTBOREHOLES.png",
+        "DAS_EDD_VIS_SEG_01011_INSECTBOREHOLES.jpg",
+    ],
+    "JOINTSEPARATION": [
+        "DAS_EDD_VIS_SEG_01024_JOINTSEPARATION.png",
+        "NGS_GGD_VIS_SEG_01006_JOINTSEPARATION.png",
+        "DAS_EDD_VIS_SEG_01027_JOINTSEPARATION.png",
+        "DAS_EDD_VIS_SEG_01014_JOINTSEPARATION.png",
+        "DAS_EDD_VIS_SEG_01005_JOINTSEPARATION.png",
+    ],
+    "TILTING": [
+        "NGS_GGD_VIS_SEG_01001_TILTING.png",
+        "PPG_JJC_VIS_SEG_01005_TILTING.png",
+        "PPG_JJC_VIS_SEG_01010_TILTING.png",
+        "DAS_EDD_VIS_SEG_01007_TILTING.png",
+        "PPG_JJC_VIS_SEG_01014_TILTING.png",
+    ],
+}
+FIG3_WIDTH_MM = 180  # scaled to the text width of an A4 page when placed in the manuscript
 
 
 def fleiss_kappa(labels):
@@ -107,27 +172,37 @@ def fig2(res, out):
     plt.close(fig)
 
 
-def fig3(d, pred, true, images, out):
-    """Two images per type with the highest mean probability for the correct type among those all models classify correctly.
-    Probabilities in oof_predictions.csv are after temperature scaling."""
-    from PIL import Image
+def select_examples(d, pred, true, n=5):
+    """For each type, the n images with the highest mean probability for the correct type among those that all six
+    models classify correctly. Probabilities in oof_predictions.csv are after temperature scaling."""
     prob = d.assign(P=[r[f"P_{r['True_Class']}"] for _, r in d.iterrows()]).groupby("File_Name").P.mean()
     all_ok = pred.eq(true, axis=0).all(axis=1)
-    fig, axes = plt.subplots(4, 4, figsize=(3.5, 3.35))
-    for k, c in enumerate(CLASSES):
-        files = prob[(true == c) & all_ok].sort_values(ascending=False).index[:2]
-        pair = axes[k // 2, 2 * (k % 2):2 * (k % 2) + 2]
-        for ax in pair:
-            ax.axis("off")
-        for ax, fn in zip(pair, files):
-            with Image.open(os.path.join(images, c, fn)) as im:
-                im = im.convert("RGB")
-                im.thumbnail((800, 800))
-                ax.imshow(im)
-        pair[0].text(1.03, 1.06, NAMES[k], transform=pair[0].transAxes, ha="center", va="bottom", fontsize=8)
-    fig.subplots_adjust(0, 0, 1, .94, wspace=.06, hspace=.3)
-    fig.savefig(os.path.join(out, "Fig3_sample_grid.png"), dpi=DPI)
-    plt.close(fig)
+    return {c: list(prob[(true == c) & all_ok].sort_values(ascending=False).index[:n]) for c in CLASSES}
+
+
+def fig3(files, images, out):
+    """One row of example images per damage type, highest mean probability first."""
+    from matplotlib import font_manager
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
+    mm = DPI / 25.4
+    width, label, gap = round(FIG3_WIDTH_MM * mm), round(6 * mm), round(1.2 * mm)
+    n_col = max(len(v) for v in files.values())
+    w = (width - label - (n_col - 1) * gap) // n_col
+    h = round(w * 3 / 4)
+    font = ImageFont.truetype(font_manager.findfont("DejaVu Sans"), round(8.5 * DPI / 72))
+    sheet = Image.new("RGB", (label + n_col * w + (n_col - 1) * gap, len(CLASSES) * (h + gap) - gap), "white")
+    for i, c in enumerate(CLASSES):
+        y = i * (h + gap)
+        text = Image.new("RGB", (h, label), "white")
+        ImageDraw.Draw(text).text((h / 2, label * .42), NAMES[i], font=font, fill="black", anchor="mm")
+        sheet.paste(text.rotate(90, expand=True), (0, y))
+        for j, name in enumerate(files[c]):
+            with Image.open(os.path.join(images, c, name)) as im:
+                im = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (w, h), Image.LANCZOS)
+            sheet.paste(im, (label + j * (w + gap), y))
+    sheet.save(os.path.join(out, "Fig3_sample_grid.png"), dpi=(DPI, DPI))
+    small = sheet.resize((1600, round(1600 * sheet.height / sheet.width)), Image.LANCZOS)
+    small.save(os.path.join(out, "sample_grid.png"), optimize=True)  # docs/sample_grid.png in the repository
 
 
 def heatmap(values, fmt, xlabels, xlabel, ylabel, bar_label, vmin, vmax, path):
@@ -151,6 +226,11 @@ def heatmap(values, fmt, xlabels, xlabel, ylabel, bar_label, vmin, vmax, path):
 
 
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == "--fig3":
+        out = os.path.dirname(os.path.abspath(__file__))
+        fig3(FIG3_FILES, sys.argv[2], out)
+        print(f"[Done] {os.path.join(out, 'Fig3_sample_grid.png')}")
+        return
     res = sys.argv[1] if len(sys.argv) > 1 else "results"
     images = sys.argv[2] if len(sys.argv) > 2 else None
     out = os.path.join(res, "paper_assets")
@@ -163,7 +243,7 @@ def main():
 
     fig2(res, out)
     if images:
-        fig3(d, pred, true, images, out)
+        fig3(select_examples(d, pred, true), images, out)
     f1 = np.array([100 * f1_score(true, pred[m], labels=CLASSES, average=None) for m in MODELS]).T
     heatmap(f1, lambda v: f"{v:.1f}", MODELS, "Model", "Damage type", "F1-score (%)",
             min(80, np.floor(f1.min())), 100, os.path.join(out, "Fig4_class_f1.png"))
