@@ -1,6 +1,6 @@
 # HeritageFault
 
-<!-- [TODO 1] Zenodo DOI badge: add after the first GitHub release is archived in Zenodo -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25827130.svg)](https://doi.org/10.5281/zenodo.25827130)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Training and evaluation code for the baseline models in the following manuscript, which is in preparation
@@ -18,7 +18,7 @@ stratified 10-fold baseline results for six image-classification models
 reported in the paper.
 
 - **Dataset (figshare, CC BY 4.0):** https://doi.org/10.6084/m9.figshare.35509384 (reserved DOI; the link works once the dataset is released) <!-- [TODO 3] after the figshare release: remove the note in brackets -->
-- **Code (this repository, MIT):** the Zenodo DOI will be added after the first release <!-- [TODO 4] Zenodo DOI -->
+- **Code (this repository, MIT):** archived on Zenodo, https://doi.org/10.5281/zenodo.25827130
 
 ![Example images of the eight damage types](docs/sample_grid.png)
 
@@ -288,8 +288,8 @@ GPU operations are not fully deterministic.
 
 ## Citation
 
-The paper is not yet published. Until it is, please cite the dataset and this repository. The Zenodo
-DOI and the citation of the paper will be added here when they are available.
+The paper is not yet published. Until it is, please cite the dataset and the code. The citation
+of the paper will be added here when it is available.
 
 <!-- [TODO 5] After the figshare release add year to @misc{kwon_hbim_data}; after publication change @unpublished to @article with journal, year and doi -->
 
@@ -300,6 +300,14 @@ DOI and the citation of the paper will be added here when they are available.
   howpublished = {figshare},
   doi          = {10.6084/m9.figshare.35509384},
   note         = {Dataset}
+}
+
+@software{kwon_hbim_code,
+  title     = {{HeritageFault: Baseline Code for Damage Classification of Bracket Sets and Timber Members in Korean Heritage Buildings}},
+  author    = {Kwon, Minjae and Noh, Yeonjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jungmin},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25827130}
 }
 
 @unpublished{kwon_hbim_paper,

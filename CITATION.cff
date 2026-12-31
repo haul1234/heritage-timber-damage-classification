@@ -3,8 +3,8 @@ message: "If you use this code, please cite it and the dataset listed under refe
 title: "HeritageFault: Baseline Code for Damage Classification of Bracket Sets and Timber Members in Korean Heritage Buildings"
 type: software
 version: "1.0.0"
-# [TODO 1] at the GitHub release, add:  date-released: "YYYY-MM-DD"
-# [TODO 2] after Zenodo archives the release, add:  doi: "10.5281/zenodo.<number>"
+date-released: "2026-12-31"
+doi: "10.5281/zenodo.25827130"
 license: MIT
 repository-code: "https://github.com/haul1234/heritage-timber-damage-classification"
 keywords:
