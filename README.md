@@ -6,8 +6,8 @@
 Training and evaluation code for the baseline models in the following manuscript, which is in preparation
 and has not been peer reviewed:
 
-> **HeritageFault: A Dataset for Damage Classification of Bracket Sets and Timber Members in Korean Heritage Buildings**
-> Minjae Kwon, Yeonjun Noh, Younggil Ko, Honghyun Kim, Yumin Choi & Jungmin Han
+> **Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings**
+> Minjae Kwon, Yeonjun Noh, Younggil Ko, Honghyun Kim, Yumin Choi & Jung Min Han
 > Manuscript in preparation
 <!-- [TODO 2] After publication: journal, year and article DOI -->
 
@@ -296,7 +296,7 @@ of the paper will be added here when it is available.
 ```bibtex
 @misc{kwon_hbim_data,
   title        = {{HeritageFault: A Dataset for Damage Classification of Bracket Sets and Timber Members in Korean Heritage Buildings}},
-  author       = {Kwon, Minjae and Noh, Yeonjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jungmin},
+  author       = {Kwon, Minjae and Noh, Yeonjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jung Min},
   year         = {2026},
   howpublished = {figshare},
   doi          = {10.6084/m9.figshare.35509384},
@@ -305,15 +305,15 @@ of the paper will be added here when it is available.
 
 @software{kwon_hbim_code,
   title     = {{HeritageFault: Baseline Code for Damage Classification of Bracket Sets and Timber Members in Korean Heritage Buildings}},
-  author    = {Kwon, Minjae and Noh, Yeonjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jungmin},
+  author    = {Kwon, Minjae and Noh, Yeonjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jung Min},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25827130}
 }
 
 @unpublished{kwon_hbim_paper,
-  title  = {{HeritageFault: A Dataset for Damage Classification of Bracket Sets and Timber Members in Korean Heritage Buildings}},
-  author = {Kwon, Minjae and Noh, Yeonjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jungmin},
+  title  = {Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings},
+  author = {Kwon, Minjae and Noh, Yeonjun and Ko, Younggil and Kim, Honghyun and Choi, Yumin and Han, Jung Min},
   note   = {Manuscript in preparation}
 }
 ```
@@ -338,4 +338,4 @@ grant no. RS-2026-25530885).
 
 ## Contact
 
-Jungmin Han (corresponding author): jhan@yonsei.ac.kr
+Jung Min Han (corresponding author): jhan@yonsei.ac.kr

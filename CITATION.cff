@@ -29,7 +29,7 @@ authors:
     given-names: Yumin
     affiliation: "Department of Architecture and Architectural Engineering, Yonsei University"
   - family-names: Han
-    given-names: Jungmin
+    given-names: Jung Min
     affiliation: "Department of Architecture and Architectural Engineering, Yonsei University"
 references:
   - type: data
@@ -46,7 +46,7 @@ references:
       - family-names: Choi
         given-names: Yumin
       - family-names: Han
-        given-names: Jungmin
+        given-names: Jung Min
     publisher:
       name: figshare
     year: 2026
@@ -56,7 +56,7 @@ references:
   # [TODO 4] after publication: type: article, remove status, add journal, year and doi
   - type: unpublished
     status: in-preparation
-    title: "HeritageFault: A Dataset for Damage Classification of Bracket Sets and Timber Members in Korean Heritage Buildings"
+    title: "Image dataset for damage classification in bracket sets and other timber members of Korean heritage buildings"
     authors:
       - family-names: Kwon
         given-names: Minjae
@@ -69,4 +69,4 @@ references:
       - family-names: Choi
         given-names: Yumin
       - family-names: Han
-        given-names: Jungmin
+        given-names: Jung Min
