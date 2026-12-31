@@ -49,6 +49,8 @@ references:
         given-names: Jungmin
     publisher:
       name: figshare
+    year: 2026
+    date-released: "2026-12-31"
     doi: "10.6084/m9.figshare.35509384"
     license: CC-BY-4.0
   # [TODO 4] after publication: type: article, remove status, add journal, year and doi
